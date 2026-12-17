@@ -79,7 +79,7 @@ watches for Flutter SDK drift.
 
 ## Versioning
 
-- **Version** is set in `pubspec.yaml` (`version: 1.1.4+7`). The optional `+7` is the build
+- **Version** is set in `pubspec.yaml` (`version: 1.1.5+8`). The optional `+8` is the build
   number. Bump before release; Flutter uses this for the app version shown on device and in
   stores. The release workflow rejects tags that don't match this version.
 - The full policy (which part to bump, store mappings, tagging rules, and the release
