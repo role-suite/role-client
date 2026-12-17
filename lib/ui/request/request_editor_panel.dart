@@ -247,11 +247,10 @@ class _FormDataEditor extends StatelessWidget {
 
   Future<void> _addFile(BuildContext context) async {
     await ensureFilePickerCanOpenDialogs();
-    final result = await FilePicker.pickFiles(withData: true);
-    final file = result?.files.firstOrNull;
-    if (file == null || file.bytes == null) return;
+    final file = await FilePicker.pickFile();
+    if (file == null) return;
 
-    final dataBase64 = base64Encode(file.bytes!);
+    final dataBase64 = base64Encode(await file.readAsBytes());
     if (dataBase64.length > _largePayloadWarningBytes && context.mounted) {
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text('"${file.name}" is large — role-node may reject it (over its request body limit).')));
@@ -317,11 +316,10 @@ class _BinaryEditor extends StatelessWidget {
 
   Future<void> _pickFile(BuildContext context) async {
     await ensureFilePickerCanOpenDialogs();
-    final result = await FilePicker.pickFiles(withData: true);
-    final file = result?.files.firstOrNull;
-    if (file == null || file.bytes == null) return;
+    final file = await FilePicker.pickFile();
+    if (file == null) return;
 
-    final dataBase64 = base64Encode(file.bytes!);
+    final dataBase64 = base64Encode(await file.readAsBytes());
     if (dataBase64.length > _largePayloadWarningBytes && context.mounted) {
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text('"${file.name}" is large — role-node may reject it (over its request body limit).')));

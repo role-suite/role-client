@@ -12,7 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ### Fixed
 
 - macOS import/export and attachment file pickers no longer fail on unsigned builds with
-  `ENTITLEMENT_NOT_FOUND` / `ENTITLEMENT_REQUIRED_WRITE`. Upgraded `file_picker` to 11.x and
+  `ENTITLEMENT_NOT_FOUND` / `ENTITLEMENT_REQUIRED_WRITE`. Upgraded `file_picker` to 13.x and
   bypassed its advisory macOS sandbox-entitlement check.
 
 ## [1.1.4] - 2026-11-19

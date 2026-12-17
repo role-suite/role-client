@@ -39,9 +39,8 @@ Future<void> runImportRemoteWorkspace(BuildContext context, WidgetRef ref, {requ
   if (service == null) return;
 
   await ensureFilePickerCanOpenDialogs();
-  final result = await FilePicker.pickFiles(type: FileType.custom, allowedExtensions: ['json'], withData: true);
-  final file = result?.files.length == 1 ? result!.files.single : null;
-  final bytes = file?.bytes;
+  final file = await FilePicker.pickFile(type: FileType.custom, allowedExtensions: ['json']);
+  final bytes = file == null ? null : await file.readAsBytes();
   if (bytes == null) return;
 
   final Map<String, dynamic> payload;

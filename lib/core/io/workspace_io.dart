@@ -29,13 +29,17 @@ class WorkspaceIo {
   /// Returns the chosen path, or null if the user cancelled.
   static Future<String?> exportToFile(String jsonContent, {String fileName = 'role-workspace.json'}) async {
     await ensureFilePickerCanOpenDialogs();
-    return FilePicker.saveFile(
+    final saved = await FilePicker.saveFile(
       dialogTitle: 'Export Röle workspace',
       fileName: fileName,
-      type: FileType.custom,
-      allowedExtensions: ['json'],
+      mimeType: 'application/json',
       bytes: Uint8List.fromList(utf8.encode(jsonContent)),
+      darwinOptions: const DarwinOptions(saveExtensions: ['json']),
+      windowsOptions: const WindowsOptions(saveExtensions: ['json']),
+      linuxOptions: const LinuxOptions(saveExtensions: ['json']),
     );
+    if (saved == null) return null;
+    return saved.scheme == 'file' ? saved.toFilePath() : saved.toString();
   }
 
   /// Opens a native file picker, reads the chosen JSON file, and parses it
@@ -43,12 +47,15 @@ class WorkspaceIo {
   /// Returns null if the user cancelled or the file couldn't be parsed.
   static Future<ImportedData?> pickAndParse() async {
     await ensureFilePickerCanOpenDialogs();
-    final result = await FilePicker.pickFiles(type: FileType.custom, allowedExtensions: ['json'], withData: true);
-    final file = result?.files.singleOrNull;
+    final file = await FilePicker.pickFile(type: FileType.custom, allowedExtensions: ['json']);
     if (file == null) return null;
 
-    final bytes = file.bytes;
-    if (bytes == null) return null;
+    final Uint8List bytes;
+    try {
+      bytes = await file.readAsBytes();
+    } catch (_) {
+      return null;
+    }
 
     final Map<String, dynamic> json;
     try {
@@ -73,8 +80,4 @@ class WorkspaceIo {
     }
     return null;
   }
-}
-
-extension _SingleOrNull<T> on List<T> {
-  T? get singleOrNull => length == 1 ? first : null;
 }
