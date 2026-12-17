@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:file_picker/file_picker.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/io/file_picker_setup.dart';
 import '../../core/models/api_request.dart';
 import '../../core/models/enums.dart';
 import '../../core/models/key_value_entry.dart';
@@ -245,11 +246,11 @@ class _FormDataEditor extends StatelessWidget {
   final ValueChanged<List<FormPart>> onChanged;
 
   Future<void> _addFile(BuildContext context) async {
-    final result = await FilePicker.platform.pickFiles(withData: true);
-    final file = result?.files.firstOrNull;
-    if (file == null || file.bytes == null) return;
+    await ensureFilePickerCanOpenDialogs();
+    final file = await FilePicker.pickFile();
+    if (file == null) return;
 
-    final dataBase64 = base64Encode(file.bytes!);
+    final dataBase64 = base64Encode(await file.readAsBytes());
     if (dataBase64.length > _largePayloadWarningBytes && context.mounted) {
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text('"${file.name}" is large — role-node may reject it (over its request body limit).')));
@@ -314,11 +315,11 @@ class _BinaryEditor extends StatelessWidget {
   final ValueChanged<RequestBody> onChanged;
 
   Future<void> _pickFile(BuildContext context) async {
-    final result = await FilePicker.platform.pickFiles(withData: true);
-    final file = result?.files.firstOrNull;
-    if (file == null || file.bytes == null) return;
+    await ensureFilePickerCanOpenDialogs();
+    final file = await FilePicker.pickFile();
+    if (file == null) return;
 
-    final dataBase64 = base64Encode(file.bytes!);
+    final dataBase64 = base64Encode(await file.readAsBytes());
     if (dataBase64.length > _largePayloadWarningBytes && context.mounted) {
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text('"${file.name}" is large — role-node may reject it (over its request body limit).')));

@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.1.5] - 2026-12-17
+
+### Fixed
+
+- macOS import/export and attachment file pickers no longer fail on unsigned builds with
+  `ENTITLEMENT_NOT_FOUND` / `ENTITLEMENT_REQUIRED_WRITE`. Upgraded `file_picker` to 13.x and
+  bypassed its advisory macOS sandbox-entitlement check.
+
 ## [1.1.4] - 2026-11-19
 
 ### Changed
@@ -145,7 +153,8 @@ see [docs/09-VERSIONING.md](docs/09-VERSIONING.md) for the policy.
 - Dependabot: version bumps for `pub` packages and GitHub Actions are no longer opened
   automatically.
 
-[Unreleased]: https://github.com/role-suite/role-client/compare/v1.1.4...HEAD
+[Unreleased]: https://github.com/role-suite/role-client/compare/v1.1.5...HEAD
+[1.1.5]: https://github.com/role-suite/role-client/releases/tag/v1.1.5
 [1.1.4]: https://github.com/role-suite/role-client/releases/tag/v1.1.4
 [1.1.3]: https://github.com/role-suite/role-client/releases/tag/v1.1.3
 [1.1.2]: https://github.com/role-suite/role-client/releases/tag/v1.1.2

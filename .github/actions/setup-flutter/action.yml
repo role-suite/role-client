@@ -4,6 +4,19 @@ description: Install the Flutter SDK pinned in .fvmrc and fetch pub dependencies
 runs:
   using: composite
   steps:
+    # subosito/flutter-action extracts the SDK with `unzip`, which can be
+    # missing from PATH on Windows runners.
+    - name: Ensure unzip is available (Windows)
+      if: runner.os == 'Windows'
+      shell: pwsh
+      run: |
+        $gitUnzip = 'C:\Program Files\Git\usr\bin\unzip.exe'
+        if (Test-Path $gitUnzip) {
+          'C:\Program Files\Git\usr\bin' | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+        } else {
+          choco install unzip -y --no-progress
+        }
+
     - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
       with:
         flutter-version-file: .fvmrc

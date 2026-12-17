@@ -28,14 +28,14 @@ version: MAJOR.MINOR.PATCH+BUILD
 
 ## Store mapping
 
-| Store field | Source | Example (`1.1.4+7`) |
+| Store field | Source | Example (`1.1.5+8`) |
 |---|---|---|
-| Android `versionName` | `release` | `1.1.4` |
+| Android `versionName` | `release` | `1.1.5` |
 | Android `versionCode` | `build` | `7` |
-| iOS `CFBundleShortVersionString` | `release` | `1.1.4` |
+| iOS `CFBundleShortVersionString` | `release` | `1.1.5` |
 | iOS `CFBundleVersion` | `build` | `7` |
-| Git tag | `v` + `release` | `v1.1.4` |
-| Release asset filenames | `release` | `relay-1.1.4-windows-x64.zip` |
+| Git tag | `v` + `release` | `v1.1.5` |
+| Release asset filenames | `release` | `relay-1.1.5-windows-x64.zip` |
 
 The build number only ever moves forward; when in doubt, bump **build** instead of reusing a
 version. Store submissions are effectively irreversible.
