@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:file_picker/file_picker.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/io/file_picker_setup.dart';
 import '../../core/models/api_request.dart';
 import '../../core/models/enums.dart';
 import '../../core/models/key_value_entry.dart';
@@ -245,7 +246,8 @@ class _FormDataEditor extends StatelessWidget {
   final ValueChanged<List<FormPart>> onChanged;
 
   Future<void> _addFile(BuildContext context) async {
-    final result = await FilePicker.platform.pickFiles(withData: true);
+    await ensureFilePickerCanOpenDialogs();
+    final result = await FilePicker.pickFiles(withData: true);
     final file = result?.files.firstOrNull;
     if (file == null || file.bytes == null) return;
 
@@ -314,7 +316,8 @@ class _BinaryEditor extends StatelessWidget {
   final ValueChanged<RequestBody> onChanged;
 
   Future<void> _pickFile(BuildContext context) async {
-    final result = await FilePicker.platform.pickFiles(withData: true);
+    await ensureFilePickerCanOpenDialogs();
+    final result = await FilePicker.pickFiles(withData: true);
     final file = result?.files.firstOrNull;
     if (file == null || file.bytes == null) return;
 

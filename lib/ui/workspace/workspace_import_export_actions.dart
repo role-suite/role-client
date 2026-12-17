@@ -4,6 +4,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/io/file_picker_setup.dart';
 import '../../core/io/workspace_io.dart';
 import '../../core/remote/workspace/workspace_import_export_service.dart';
 import '../remote_error.dart';
@@ -37,7 +38,8 @@ Future<void> runImportRemoteWorkspace(BuildContext context, WidgetRef ref, {requ
   final service = ref.read(workspaceImportExportServiceProvider);
   if (service == null) return;
 
-  final result = await FilePicker.platform.pickFiles(type: FileType.custom, allowedExtensions: ['json'], withData: true);
+  await ensureFilePickerCanOpenDialogs();
+  final result = await FilePicker.pickFiles(type: FileType.custom, allowedExtensions: ['json'], withData: true);
   final file = result?.files.length == 1 ? result!.files.single : null;
   final bytes = file?.bytes;
   if (bytes == null) return;

@@ -5,6 +5,7 @@ import 'package:file_picker/file_picker.dart';
 
 import '../models/environment.dart';
 import '../models/workspace_bundle.dart';
+import 'file_picker_setup.dart';
 import 'postman_import.dart';
 
 class ImportedData {
@@ -26,8 +27,9 @@ class WorkspaceIo {
 
   /// Opens a native "Save As" dialog and writes the export there.
   /// Returns the chosen path, or null if the user cancelled.
-  static Future<String?> exportToFile(String jsonContent, {String fileName = 'role-workspace.json'}) {
-    return FilePicker.platform.saveFile(
+  static Future<String?> exportToFile(String jsonContent, {String fileName = 'role-workspace.json'}) async {
+    await ensureFilePickerCanOpenDialogs();
+    return FilePicker.saveFile(
       dialogTitle: 'Export Röle workspace',
       fileName: fileName,
       type: FileType.custom,
@@ -40,7 +42,8 @@ class WorkspaceIo {
   /// as either a Röle workspace bundle or a Postman collection/environment.
   /// Returns null if the user cancelled or the file couldn't be parsed.
   static Future<ImportedData?> pickAndParse() async {
-    final result = await FilePicker.platform.pickFiles(type: FileType.custom, allowedExtensions: ['json'], withData: true);
+    await ensureFilePickerCanOpenDialogs();
+    final result = await FilePicker.pickFiles(type: FileType.custom, allowedExtensions: ['json'], withData: true);
     final file = result?.files.singleOrNull;
     if (file == null) return null;
 
